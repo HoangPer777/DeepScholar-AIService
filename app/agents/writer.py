@@ -126,7 +126,9 @@ class WriterAgent:
             )
 
         question = effective_question(state)
-        context = f"""Research Question: {question}
+        language_reference = (state.question or "").strip()
+        context = f"""Original user question (language reference): {language_reference}
+Research Question: {question}
 Focus Sections: {', '.join(state.focus_sections) or 'All'}
 
 === Research Notes (extracted from sources) ===

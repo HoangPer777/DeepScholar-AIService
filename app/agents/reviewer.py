@@ -290,7 +290,8 @@ class ReviewerAgent:
             res = self.llm.invoke([
                 SystemMessage(content=REVIEWER_PROMPT),
                 HumanMessage(content=(
-                    f"Research Question: {effective_question(state)}\n\n"
+                    f"Original user question (language reference): {state.question}\n\n"
+                    f"Research Question (possibly clarified): {effective_question(state)}\n\n"
                     f"=== Sources Used ===\n{source_summary}\n\n"
                     f"=== Citation-Bound Evidence ===\n{source_evidence}\n\n"
                     f"=== Draft ===\n{state.draft_answer}"
@@ -358,7 +359,7 @@ class ReviewerAgent:
             decision = "rewrite"
 
         # Hard rule: critical failures override LLM decision
-        critical = {"comparison", "explanation", "hallucination", "methodology prose", "repeated content"}
+        critical = {"comparison", "explanation", "hallucination", "methodology prose", "repeated content", "language"}
         if failed and any(any(c in f.lower() for c in critical) for f in failed):
             decision = "rewrite"
             if score >= 0.7:

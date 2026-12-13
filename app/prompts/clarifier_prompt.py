@@ -16,6 +16,10 @@ Return ONLY raw JSON, no fences, no extra text:
 Rules:
 - If the question is genuinely too vague (< 3 keywords), set "too_vague": true and skip clarification.
 - Otherwise, commit to the MOST LIKELY interpretation (highest confidence).
+- LANGUAGE: Preserve the original language of the question. Do not translate
+  "interpretation", "clarified_question", or "why_this_interpretation" into
+  English. The clarified question must remain in the same dominant language as
+  the original question.
 - confidence must be 0.0-1.0. Set to 1.0 only if 100% sure, else lower.
 - Confidence guide:
   * 0.9+: Very clear, obvious interpretation

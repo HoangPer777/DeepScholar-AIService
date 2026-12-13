@@ -1,3 +1,6 @@
+from app.prompts.language_policy import WRITER_LANGUAGE_POLICY
+
+
 WRITER_PROMPT = """
 You are a scientific writer. Write a rigorous academic research summary addressing: {QUESTION}
 
@@ -56,4 +59,4 @@ QUALITY CHECKS:
 - At least one A vs B comparison in Results?
 - No hallucinated facts?
 - Does every named system/framework/agent/acronym appear in its cited evidence block?
-"""
+""" + WRITER_LANGUAGE_POLICY

@@ -20,6 +20,12 @@ Schema:
 Rules:
 - need_clarification   = true ONLY if the question is genuinely ambiguous with multiple valid interpretations.
 - need_external_search = always true. This is a Deep Research pipeline — external evidence is always collected.
+- LANGUAGE: The user question may be written in any language. `web_search_queries`
+  MUST always be in English regardless of the question's language, because the
+  academic providers are English-first. Keep proper nouns, acronyms, and technical
+  names unchanged. `db_search_queries` may stay in the question's original language
+  because the internal vector index is multilingual and may contain user documents
+  in that language.
 - web_search_queries   = 2-4 precise English academic/web queries targeting recent publications, benchmarks,
                          or evidence. Each query covers a different angle (advances, comparisons, limitations).
                          Questions about latest, recent, current, metrics, or comparisons MUST have queries
